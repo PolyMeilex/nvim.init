@@ -165,6 +165,16 @@ do
   vim.keymap.set("n", "<C-k>", select_cb(3))
   vim.keymap.set("n", "<C-l>", select_cb(4))
   vim.keymap.set("n", "<C-;>", select_cb(5))
+
+  -- CTRL-L-default copied from runtime/lua/vim/_core/defaults.lua, moved to <leader>l
+  vim.keymap.set(
+    'n',
+    '<leader>l',
+    '<Cmd>nohlsearch<Bar>diffupdate'
+      .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+      .. '<Bar>normal! <C-L><CR>',
+    { desc = ':help CTRL-L-default' }
+  )
 end
 
 vim.api.nvim_create_user_command("MiniDiffToggleOverlay", function()
