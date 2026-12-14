@@ -54,7 +54,6 @@ vim.pack.add({
   gh("nvim-telescope/telescope-ui-select.nvim"),
   gh("nvim-telescope/telescope-fzf-native.nvim"),
 
-  { src = gh("ThePrimeagen/harpoon"), version = "harpoon2" },
   gh("williamboman/mason.nvim"),
   gh("echasnovski/mini.surround"),
   gh("echasnovski/mini.diff"),
@@ -79,7 +78,6 @@ require("gitblame").setup()
 require("ferris").setup()
 require("teletree").setup()
 require("mason").setup({})
-require("harpoon").setup({})
 require("nvim-treesitter-textobjects").setup({})
 
 require("mini.surround").setup({ n_lines = 1000 })

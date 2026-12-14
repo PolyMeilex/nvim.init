@@ -5,7 +5,7 @@ local Path = require("plenary.path")
 
 ---@class RailgunDbProjectData
 ---@field bookmarks table<string, RailgunDbTargetData[]>
----@field marks table<string, RailgunDbTargetData[]>
+---@field quick_marks? RailgunQuickMark[]
 
 ---@class RailgunDbTargetData
 ---@field annotation? string
@@ -89,23 +89,17 @@ function M:add(project_path, file_path, line, col, annotation)
   self:save()
 end
 
----@param project_path string
----@param file_path string
-function M:add_quick_mark(project_path, file_path, line, col, annotation)
+---@return RailgunQuickMark[]
+function M:get_quick_marks()
+  local project = self.data.project or {}
+  return vim.deepcopy(project.quick_marks or {})
+end
+
+---@param items RailgunQuickMark[]
+function M:set_quick_marks(items)
   self.dirty = true
   local project = self.data.project or {}
-
-  local marks = project.marks or {}
-
-  local relative_file = Path:new(file_path):make_relative(project_path)
-
-  local file = marks[relative_file] or {}
-
-  table.insert(file, { line = line, col = col, annotation = annotation })
-
-  marks[relative_file] = file
-
-  project.marks = marks
+  project.quick_marks = items
   self.data.project = project
 
   self:save()

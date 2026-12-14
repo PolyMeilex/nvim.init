@@ -149,16 +149,15 @@ end
 do
   local function select_cb(index)
     return function()
-      require("harpoon"):list():select(index)
+      require("railgun.quick_mark").select(index)
     end
   end
 
   vim.keymap.set("n", "<leader>a", function()
-    require("harpoon"):list():add()
+    require("railgun.quick_mark").add()
   end)
   vim.keymap.set("n", "<leader>h", function()
-    local harpoon = require("harpoon")
-    harpoon.ui:toggle_quick_menu(harpoon:list())
+    require("railgun.quick_mark").toggle_menu()
   end)
   vim.keymap.set("n", "<C-h>", select_cb(1))
   vim.keymap.set("n", "<C-j>", select_cb(2))

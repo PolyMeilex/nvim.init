@@ -23,7 +23,7 @@ local function add_on_click(level, fn, component)
 end
 
 _G.my_harpoon_click_handler = function(minwid)
-  require("harpoon"):list():select(minwid)
+  require("railgun.quick_mark").select(minwid)
 end
 
 -- "a/b/c/d.lua" -> "b/c/d.lua"
@@ -37,10 +37,8 @@ end
 
 local function hjkl_harpoon()
   local paths = {}
-  for _, item in ipairs(require("harpoon"):list().items) do
-    if item.value ~= "" then
-      table.insert(paths, item.value)
-    end
+  for _, item in ipairs(require("railgun.quick_mark").list()) do
+    table.insert(paths, item.path)
   end
 
   local current_filepath = vim.fn.expand("%:.")
@@ -98,10 +96,9 @@ local M = {}
 function M.setup()
   require("lsp-code-context").setup()
 
-  require("harpoon"):extend({
-    ADD = function()
-      vim.cmd("redrawstatus!")
-    end,
+  vim.api.nvim_create_autocmd("User", {
+    pattern = require("railgun.quick_mark").CHANGED_EVENT,
+    command = "redrawstatus!",
   })
 
   vim.api.nvim_create_autocmd("DiagnosticChanged", {
