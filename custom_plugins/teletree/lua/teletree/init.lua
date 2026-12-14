@@ -1,5 +1,4 @@
 local NuiTree = require("renui.tree")
-local async = require("plenary.async")
 local Path = require("plenary.path")
 
 local render = require("teletree.render")
@@ -76,11 +75,7 @@ end
 ---@param tree NuiTree
 ---@return TeletreeNode[]
 local function scandir_sync(directory, tree)
-  local nodes = {}
-  async.util.block_on(function()
-    nodes = scandir_co(directory, tree)
-  end, 5000)
-  return nodes
+  return vim.async.run(scandir_co, directory, tree):wait(5000)
 end
 
 local function strip_cwd_prefix(path, cwd)

@@ -1,4 +1,4 @@
-local async = require("plenary.async")
+local async = vim.async
 local uv = vim.uv
 
 local M = {}
@@ -47,6 +47,6 @@ function M.readdir_async(directory, cb)
   end, MAX)
 end
 
-M.readdir_co = async.wrap(M.readdir_async, 2)
+M.readdir_co = async.wrap(2, M.readdir_async)
 
 return M
