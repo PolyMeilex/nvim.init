@@ -1,13 +1,13 @@
 ---@type fun(motion: fun(motion: string): string)
-local set_operatorfunc = vim.fn[vim.api.nvim_exec(
+local set_operatorfunc = vim.fn[vim.api.nvim_exec2(
   [[
   func s:set_opfunc(val)
     let &operatorfunc = a:val
   endfunc
   echon get(function('s:set_opfunc'), 'name')
 ]],
-  true
-)]
+  { output = true }
+).output]
 
 ---@param fn fun(...): any
 ---@vararg any

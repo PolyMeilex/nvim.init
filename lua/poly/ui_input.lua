@@ -10,10 +10,8 @@ end
 
 ---@diagnostic disable-next-line: duplicate-set-field
 vim.ui.input = function(opts, on_confirm)
-  vim.validate({
-    opts = { opts, "table", true },
-    on_confirm = { on_confirm, "function", false },
-  })
+  vim.validate("opts", opts, "table", true)
+  vim.validate("on_confirm", on_confirm, "function")
 
   opts = opts or {}
 
@@ -84,11 +82,11 @@ vim.ui.input = function(opts, on_confirm)
   end
 
   vim.api.nvim_create_autocmd({ "BufWriteCmd" }, {
-    buffer = buffer,
+    buf = buffer,
     callback = confirm,
   })
 
-  vim.keymap.set({ "n", "i", "v" }, "<cr>", confirm, { buffer = buffer })
-  vim.keymap.set("n", "<esc>", cancel, { buffer = buffer })
-  vim.keymap.set("n", "q", cancel, { buffer = buffer })
+  vim.keymap.set({ "n", "i", "v" }, "<cr>", confirm, { buf = buffer })
+  vim.keymap.set("n", "<esc>", cancel, { buf = buffer })
+  vim.keymap.set("n", "q", cancel, { buf = buffer })
 end

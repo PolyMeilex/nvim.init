@@ -26,7 +26,7 @@ local function init_window(bufnr)
 
     if false then
       vim.api.nvim_create_autocmd("BufLeave", {
-        buffer = P.bufnr,
+        buf = P.bufnr,
         callback = function()
           P.close()
         end,
@@ -186,8 +186,8 @@ function M.call()
     vim.api.nvim_set_current_win(window.winid)
   end
 
-  vim.keymap.set("n", "<CR>", jump_to_symbol, { buffer = bufnr, nowait = true })
-  vim.keymap.set("n", "<Esc>", window.close, { buffer = bufnr, nowait = true })
+  vim.keymap.set("n", "<CR>", jump_to_symbol, { buf = bufnr, nowait = true })
+  vim.keymap.set("n", "<Esc>", window.close, { buf = bufnr, nowait = true })
 
   local editor_width = vim.o.columns
   local editor_height = vim.o.lines

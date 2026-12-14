@@ -293,7 +293,7 @@ function M.create()
   end
 
   P.map = function(mode, lhs, rhs)
-    vim.keymap.set(mode, lhs, rhs, { buffer = P.bufnr, nowait = true })
+    vim.keymap.set(mode, lhs, rhs, { buf = P.bufnr, nowait = true })
   end
 
   P.map("n", "<Esc>", P.close)

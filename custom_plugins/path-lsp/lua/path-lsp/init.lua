@@ -234,7 +234,7 @@ function M.stop()
 
   local client = vim.lsp.get_clients({ name = "path-lsp" })
   for _, value in pairs(client) do
-    vim.lsp.stop_client(value.id)
+    value:stop()
   end
 end
 

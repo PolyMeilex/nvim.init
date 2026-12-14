@@ -22,7 +22,7 @@ M.__index = M
 ---@param config RailgunConfig
 ---@return RailgunDb
 function M:new(config)
-  local cwd = vim.loop.cwd()
+  local cwd = vim.uv.cwd()
   local escaped_cwd = cwd:gsub("/", "@")
 
   local out = setmetatable({
@@ -60,7 +60,7 @@ end
 ---@param project_path? string
 ---@return RailgunDbProjectData?
 function M:get_project(project_path)
-  project_path = project_path or vim.loop.cwd()
+  project_path = project_path or vim.uv.cwd()
   return self.data.project
 end
 

@@ -65,7 +65,7 @@ local function init_window()
     vim.api.nvim_set_option_value("winhighlight", "Normal:Pmenu", { win = P.winid })
 
     vim.api.nvim_create_autocmd("BufLeave", {
-      buffer = P.bufnr,
+      buf = P.bufnr,
       callback = function()
         P.close()
       end,
@@ -271,7 +271,7 @@ M.open = function()
   if not derive_popup then
     return
   end
-  local ops = { buffer = derive_popup.bufnr(), nowait = true }
+  local ops = { buf = derive_popup.bufnr(), nowait = true }
 
   vim.keymap.set("n", "h", derive_popup.collapse, ops)
   vim.keymap.set("n", "l", derive_popup.expand, ops)

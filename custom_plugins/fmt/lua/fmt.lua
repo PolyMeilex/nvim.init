@@ -38,7 +38,7 @@ end
 --- @param format vim.lsp.buf.format
 local function register_format_on_save(buffer, format)
   vim.api.nvim_create_autocmd("BufWritePre", {
-    buffer = buffer,
+    buf = buffer,
     callback = function()
       format({ bufnr = buffer })
     end,

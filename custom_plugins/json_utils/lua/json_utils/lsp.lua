@@ -62,7 +62,7 @@ local function handle_goto_definition(method, params)
   local lnum = params.position.line
   local col = params.position.character
 
-  local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+  local bufnr = vim.uri.to_buf(params.textDocument.uri)
 
   local node_at = vim.treesitter.get_node({ bufnr = bufnr, pos = { lnum, col } })
   if node_at == nil then
@@ -115,7 +115,7 @@ end
 ---@param params lsp.DocumentSymbolParams
 ---@return lsp.DocumentSymbol[]
 local function handle_document_symbols(method, params)
-  local bufnr = vim.uri_to_bufnr(params.textDocument.uri)
+  local bufnr = vim.uri.to_buf(params.textDocument.uri)
   return json_utils.bendec_symbols(bufnr)
 end
 

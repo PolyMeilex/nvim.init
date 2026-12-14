@@ -19,7 +19,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     local last_word = nil
     vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
-      buffer = bufnr,
+      buf = bufnr,
       callback = function()
         local word = vim.fn.expand("<cword>")
         if last_word ~= word then

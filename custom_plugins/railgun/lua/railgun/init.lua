@@ -24,7 +24,7 @@ function M.add(annotation)
     annotation = nil
   end
 
-  local project = vim.loop.cwd()
+  local project = vim.uv.cwd()
   local buf = vim.api.nvim_get_current_buf()
   local pos = vim.api.nvim_win_get_cursor(0)
   local file = vim.api.nvim_buf_get_name(buf)
@@ -42,7 +42,7 @@ function M.add_quick_mark(annotation)
     annotation = nil
   end
 
-  local project = vim.loop.cwd()
+  local project = vim.uv.cwd()
   local buf = vim.api.nvim_get_current_buf()
   local pos = vim.api.nvim_win_get_cursor(0)
   local file = vim.api.nvim_buf_get_name(buf)
@@ -58,7 +58,7 @@ end
 ---@param line integer
 ---@param col integer
 function M.remove(file_path, line, col)
-  local project = vim.loop.cwd()
+  local project = vim.uv.cwd()
   M.db:remove(project, file_path, line, col)
 end
 

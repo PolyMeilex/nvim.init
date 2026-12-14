@@ -28,7 +28,7 @@ function M.init_window(bufnr)
 
     if false then
       vim.api.nvim_create_autocmd("BufLeave", {
-        buffer = P.bufnr,
+        buf = P.bufnr,
         callback = function()
           P.close()
         end,
