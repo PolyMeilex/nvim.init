@@ -35,7 +35,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 local M = {}
 
 function M.setup()
-  vim.keymap.set("i", "<c-n>", vim.lsp.completion.get)
+  vim.keymap.set("i", "<c-n>", function()
+    if vim.fn.pumvisible() == 1 then
+      return "<C-n>"
+    end
+    vim.schedule(vim.lsp.completion.get)
+    return ""
+  end, { expr = true })
   vim.o.completeopt = "menuone,noinsert"
 
   -- Prevent `<CR>` from accepting completion
